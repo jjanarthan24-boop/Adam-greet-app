@@ -1,0 +1,21 @@
+from flask import Flask, request
+
+app = Flask(__name__)
+
+@app.route("/", methods=["GET"])
+def home():
+    return """
+    <form action="/greet" method="POST">
+        <input type="text" name="username" placeholder="Enter your name" required>
+        <button type="submit">Login / Greet</button>
+    </form>
+    """
+
+@app.route("/greet", methods=["POST"])
+def greet():
+    username = request.form.get("username", "").strip()
+    print("Login name:", username)
+    return f"<h1>Welcome, {username}!</h1>"
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000, debug=False)
